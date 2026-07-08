@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Crash Course</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel2: #1f2430;
+      --text: #f4f6fb;
+      --muted: #a7adbb;
+      --line: #2d3442;
+      --accent: #8dd6ff;
+      --accent2: #c3f584;
+      --code: #0b0d12;
+      --code-border: #252b38;
+      --code-text: #eaf2ff;
+      --output-bg: #0d120b;
+      --output-border: #344129;
+      --output-text: #dfffc1;
+      --shadow: rgba(0,0,0,.22);
+      --nav-bg: rgba(23,26,33,.8);
+      --section-bg: rgba(23,26,33,.88);
+      --hero: radial-gradient(circle at top left, #1e2a3f 0, #0f1115 34rem);
+    }
+    body.light {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel2: #f0f3f8;
+      --text: #111827;
+      --muted: #586174;
+      --line: #d8dee9;
+      --accent: #2563eb;
+      --accent2: #0f766e;
+      --code: #f6f8fa;
+      --code-border: #d8dee9;
+      --code-text: #111827;
+      --output-bg: #f1f8ef;
+      --output-border: #b7d7af;
+      --output-text: #1f4d1f;
+      --shadow: rgba(17,24,39,.08);
+      --nav-bg: rgba(255,255,255,.82);
+      --section-bg: rgba(255,255,255,.92);
+      --hero: radial-gradient(circle at top left, #dbeafe 0, #f7f8fb 34rem);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--hero);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      padding: 72px 24px 40px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--line);
+      color: var(--accent2);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      background: rgba(255,255,255,.03);
+    }
+    h1 {
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: .96;
+      margin: 0 0 18px;
+      letter-spacing: -0.06em;
+    }
+    .subtitle {
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 20px;
+      margin: 0;
+    }
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto 80px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 28px;
+    }
+    nav {
+      position: sticky;
+      top: 18px;
+      align-self: start;
+      background: var(--nav-bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      backdrop-filter: blur(12px);
+    }
+    nav a {
+      display: block;
+      color: var(--muted);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    nav a:hover { background: var(--panel2); color: var(--text); }
+    main { min-width: 0; }
+    section {
+      background: var(--section-bg);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 20px 70px var(--shadow);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+    }
+    h3 { margin: 24px 0 8px; font-size: 18px; }
+    p, li { color: var(--muted); }
+    strong { color: var(--text); }
+    .idea {
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      background: rgba(141,214,255,.07);
+      border-radius: 12px;
+      color: var(--text);
+      margin: 18px 0;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    code, pre {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    pre {
+      background: var(--code);
+      border: 1px solid var(--code-border);
+      padding: 16px;
+      border-radius: 16px;
+      overflow-x: auto;
+      color: var(--code-text);
+      font-size: 14px;
+    }
+    .output {
+      border-color: var(--output-border);
+      background: var(--output-bg);
+      color: var(--output-text);
+    }
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin: 18px 0 6px;
+    }
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--line);
+      padding: 10px;
+      text-align: left;
+      color: var(--muted);
+    }
+    .mini-table th { color: var(--text); background: var(--panel2); }
+    footer {
+      max-width: 1100px;
+      margin: 0 auto 50px;
+      padding: 0 24px;
+      color: var(--muted);
+    }
+    .topbar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 10;
+      display: flex;
+      gap: 8px;
+    }
+    .theme-toggle {
+      border: 1px solid var(--line);
+      color: var(--text);
+      background: var(--nav-bg);
+      border-radius: 999px;
+      padding: 9px 13px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 40px var(--shadow);
+    }
+    .theme-toggle:hover { background: var(--panel2); }
+    @media (max-width: 850px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><button class="theme-toggle" id="themeToggle" type="button">☀️ Light</button></div>
+  <header>
+    <div class="badge">Python basics · beginner friendly</div>
+    <h1>Python Crash Course</h1>
+    <p class="subtitle">A clean one-page guide to the core ideas: variables, types, conditions, loops, lists, dictionaries, functions, input, imports, classes, files, errors, and small projects.</p>
+  </header>
+
+  <div class="layout">
+    <nav>
+      <a href="#mental-model">Mental model</a>
+      <a href="#variables">Variables</a>
+      <a href="#types">Data types</a>
+      <a href="#conditions">Conditions</a>
+      <a href="#lists">Lists</a>
+      <a href="#loops">Loops</a>
+      <a href="#dicts">Dictionaries</a>
+      <a href="#functions">Functions</a>
+      <a href="#input">Input</a>
+      <a href="#imports">Imports</a>
+      <a href="#classes">Classes</a>
+      <a href="#files">Files</a>
+      <a href="#errors">Errors</a>
+      <a href="#projects">Practice projects</a>
+    </nav>
+
+    <main>
+      <section id="mental-model">
+        <h2>0. Mental model</h2>
+        <p>Programming is giving the computer exact instructions. The computer is dumb, literal, and fast.</p>
+        <div class="idea">Think: <strong>data goes in → code runs → result comes out.</strong></div>
+        <pre>label = "example"
+print(label)</pre>
+        <div class="label">Output</div>
+        <pre class="output">example</pre>
+      </section>
+
+      <section id="variables">
+        <h2>1. Variables</h2>
+        <p>A variable is a named box that stores a value.</p>
+        <pre>money = 100
+money = money + 50
+print(money)</pre>
+        <div class="label">Output</div>
+        <pre class="output">150</pre>
+        <p>The second line means: take the old value of <code>money</code>, add 50, store it back in <code>money</code>.</p>
+      </section>
+
+      <section id="types">
+        <h2>2. Data types</h2>
+        <p>Different values have different types.</p>
+        <table class="mini-table">
+          <tr><th>Type</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td><code>str</code></td><td>text/string</td><td><code>"hello"</code></td></tr>
+          <tr><td><code>int</code></td><td>whole number</td><td><code>42</code></td></tr>
+          <tr><td><code>float</code></td><td>decimal number</td><td><code>19.99</code></td></tr>
+          <tr><td><code>bool</code></td><td>true/false</td><td><code>True</code></td></tr>
+        </table>
+        <pre>word = "hello"
+count = 42
+price = 19.99
+is_ready = True
+
+print(type(word))
+print(type(count))
+print(type(price))
+print(type(is_ready))</pre>
+        <div class="label">Output</div>
+        <pre class="output">&lt;class 'str'&gt;
+&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'bool'&gt;</pre>
+      </section>
+
+      <section id="conditions">
+        <h2>3. Conditions</h2>
+        <p>Conditions let the program choose between paths.</p>
+        <pre>temperature = 18
+
+if temperature >= 15:
+    print("Warm")
+else:
+    print("Cold")</pre>
+        <div class="label">Output</div>
+        <pre class="output">Warm</pre>
+        <h3>Comparison operators</h3>
+        <pre>==   equal to
+!=   not equal to
+>    bigger than
+<    smaller than
+>=   bigger or equal
+<=   smaller or equal</pre>
+        <h3>Multiple paths</h3>
+        <pre>score = 72
+
+if score >= 90:
+    print("A")
+elif score >= 70:
+    print("B")
+elif score >= 50:
+    print("C")
+else:
+    print("Fail")</pre>
+        <div class="label">Output</div>
+        <pre class="output">B</pre>
+      </section>
+
+      <section id="lists">
+        <h2>4. Lists</h2>
+        <p>A list stores many items in order.</p>
+        <pre>scores = [50, 70, 90]
+
+print(scores[0])
+print(scores[1])
+print(scores[2])</pre>
+        <div class="label">Output</div>
+        <pre class="output">50
+70
+90</pre>
+        <div class="idea">Python starts counting at <strong>0</strong>. First item is index <code>0</code>, second item is index <code>1</code>.</div>
+        <h3>Change, add, remove</h3>
+        <pre>foods = ["pizza", "rice"]
+foods.append("pasta")
+foods.remove("rice")
+
+print(foods)</pre>
+        <div class="label">Output</div>
+        <pre class="output">['pizza', 'pasta']</pre>
+      </section>
+
+      <section id="loops">
+        <h2>5. Loops</h2>
+        <p>A loop repeats code. <code>for n in numbers</code> means: go through each item in <code>numbers</code>, and temporarily call the current item <code>n</code>.</p>
+        <pre>numbers = [2, 4, 6]
+
+for n in numbers:
+    print(n)</pre>
+        <div class="label">Output</div>
+        <pre class="output">2
+4
+6</pre>
+        <h3>Loop with calculation</h3>
+        <pre>numbers = [2, 4, 6]
+result = 0
+
+for n in numbers:
+    result = result + n * 2
+
+print(result)</pre>
+        <div class="label">Output</div>
+        <pre class="output">24</pre>
+        <p>It does: <code>2*2 + 4*2 + 6*2 = 24</code>.</p>
+      </section>
+
+      <section id="dicts">
+        <h2>6. Dictionaries</h2>
+        <p>A dictionary stores labelled data: <strong>key → value</strong>.</p>
+        <pre>book = {
+    "title": "Python Notes",
+    "pages": 120,
+    "topic": "programming"
+}
+
+print(book["title"])
+print(book["pages"])</pre>
+        <div class="label">Output</div>
+        <pre class="output">Python Notes
+120</pre>
+        <p>Difference: a normal variable stores one thing. A dictionary stores many related values inside one variable.</p>
+        <pre>car = {
+    "brand": "Toyota",
+    "year": 2020
+}
+
+print(car["brand"])</pre>
+        <div class="label">Output</div>
+        <pre class="output">Toyota</pre>
+      </section>
+
+      <section id="functions">
+        <h2>7. Functions</h2>
+        <p>A function is a named reusable action.</p>
+        <pre>def greet():
+    print("Hello")
+
+greet()</pre>
+        <div class="label">Output</div>
+        <pre class="output">Hello</pre>
+        <h3>Inputs</h3>
+        <pre>def greet(label):
+    print("Hello", label)
+
+greet("reader")
+greet("student")</pre>
+        <div class="label">Output</div>
+        <pre class="output">Hello reader
+Hello student</pre>
+        <h3>Return</h3>
+        <pre>def multiply(a, b):
+    return a * b
+
+x = multiply(5, 3)
+print(x)</pre>
+        <div class="label">Output</div>
+        <pre class="output">15</pre>
+        <div class="idea"><code>def</code> means define function. <code>a</code> and <code>b</code> are input slots. <code>return</code> gives the answer back.</div>
+        <h3>Print vs return</h3>
+        <pre>def bad_multiply(a, b):
+    print(a * b)
+
+x = bad_multiply(5, 3)
+print(x)</pre>
+        <div class="label">Output</div>
+        <pre class="output">15
+None</pre>
+        <p><code>print</code> only shows something. <code>return</code> gives a value back so you can store it.</p>
+      </section>
+
+      <section id="input">
+        <h2>8. User input</h2>
+        <p><code>input()</code> lets the user type something. It always starts as text.</p>
+        <pre>username = input("Username: ")
+print("Hello", username)</pre>
+        <h3>Convert input</h3>
+        <pre>amount = int(input("Amount: "))
+print(amount + 10)</pre>
+        <p><code>int()</code> converts text into a whole number. <code>float()</code> converts text into a decimal number.</p>
+        <pre>price = float(input("Price: "))
+quantity = int(input("Quantity: "))
+
+total = price * quantity
+print(total)</pre>
+      </section>
+
+      <section id="imports">
+        <h2>9. Imports</h2>
+        <p>A module is a toolbox. <code>import</code> brings the toolbox into your code.</p>
+        <pre>import random
+
+coin = random.choice(["heads", "tails"])
+print(coin)</pre>
+        <div class="label">Possible output</div>
+        <pre class="output">heads</pre>
+        <p>Or it could print <code>tails</code>. You do not know until you run it.</p>
+        <pre>import math
+
+print(math.sqrt(25))</pre>
+        <div class="label">Output</div>
+        <pre class="output">5.0</pre>
+      </section>
+
+      <section id="classes">
+        <h2>10. Classes and objects</h2>
+        <p>A class is a blueprint. An object is an actual thing made from the blueprint.</p>
+        <pre>class Dog:
+    def __init__(self, name):
+        self.name = name
+
+    def bark(self):
+        print(self.name, "says woof")
+
+dog1 = Dog("Max")
+dog2 = Dog("Bella")
+
+dog1.bark()
+dog2.bark()</pre>
+        <div class="label">Output</div>
+        <pre class="output">Max says woof
+Bella says woof</pre>
+        <div class="idea"><code>__init__</code> is the setup function. It runs automatically when you create a new object.</div>
+        <p>Dictionary = data. Object = data + functions attached to it.</p>
+      </section>
+
+      <section id="files">
+        <h2>11. Files</h2>
+        <p>Programs often save and read files.</p>
+        <h3>Write file</h3>
+        <pre>with open("notes.txt", "w") as file:
+    file.write("Hello file")</pre>
+        <h3>Read file</h3>
+        <pre>with open("notes.txt", "r") as file:
+    text = file.read()
+
+print(text)</pre>
+        <div class="label">Output</div>
+        <pre class="output">Hello file</pre>
+        <p><code>w</code> means write. <code>r</code> means read.</p>
+      </section>
+
+      <section id="errors">
+        <h2>12. Errors and debugging</h2>
+        <p>Debugging means finding and fixing mistakes.</p>
+        <h3>Common beginner errors</h3>
+        <div class="grid">
+          <div class="card"><strong>SyntaxError</strong><p>Python cannot understand the code. Often missing colon or bracket.</p></div>
+          <div class="card"><strong>NameError</strong><p>You used a variable name that does not exist.</p></div>
+          <div class="card"><strong>TypeError</strong><p>You mixed incompatible types, like text + number.</p></div>
+          <div class="card"><strong>IndexError</strong><p>You asked for a list position that does not exist.</p></div>
+        </div>
+        <pre>scores = [50, 70, 90]
+print(scores[5])</pre>
+        <div class="label">Error</div>
+        <pre class="output">IndexError: list index out of range</pre>
+        <p>Because the list only has indexes <code>0</code>, <code>1</code>, and <code>2</code>.</p>
+      </section>
+
+      <section id="projects">
+        <h2>13. What to build next</h2>
+        <p>To actually learn Python, build small ugly programs. Do not just read.</p>
+        <div class="grid">
+          <div class="card"><strong>1. Expense tracker</strong><p>User enters expenses. Program calculates total and average.</p></div>
+          <div class="card"><strong>2. Quiz app</strong><p>Ask questions, check answers, count score.</p></div>
+          <div class="card"><strong>3. To-do list</strong><p>Add tasks, mark done, remove tasks.</p></div>
+          <div class="card"><strong>4. Text analyser</strong><p>Count words, characters, and most common words.</p></div>
+        </div>
+        <h3>Mini final example</h3>
+        <pre>expenses = []
+
+while True:
+    user_input = input("Expense, or q to quit: ")
+
+    if user_input == "q":
+        break
+
+    expense = float(user_input)
+    expenses.append(expense)
+
+total = sum(expenses)
+print("Total:", total)
+print("Number of expenses:", len(expenses))</pre>
+        <p>This uses variables, lists, loop, condition, input, float conversion, append, sum, and print.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    Built as a minimalist Python study page. Open it in a browser and use it as a reference while coding.
+  </footer>
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('pythonCrashTheme');
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+
+    function applyTheme(theme) {
+      document.body.classList.toggle('light', theme === 'light');
+      toggle.textContent = theme === 'light' ? '🌙 Dark' : '☀️ Light';
+      localStorage.setItem('pythonCrashTheme', theme);
+    }
+
+    applyTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
+
+    toggle.addEventListener('click', () => {
+      applyTheme(document.body.classList.contains('light') ? 'dark' : 'light');
+    });
+  </script>
+</body>
+</html>
